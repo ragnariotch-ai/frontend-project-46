@@ -12,6 +12,7 @@
     "lint": "npx eslint ."
   },
   "dependencies": {
+    "js-yaml": "^4.3.3",
     "lodash": "^4.17.21"
   },
   "devDependencies": {
