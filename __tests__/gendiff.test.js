@@ -8,6 +8,7 @@ const readFile = (filename) => fs.readFileSync(getFixturePath(filename), 'utf-8'
 
 const expectedStylish = readFile('result_stylish.txt');
 const expectedPlain = readFile('result_plain.txt');
+const expectedJson = readFile('result_json.txt');
 
 test.each([
   ['file1.json', 'file2.json'],
@@ -20,4 +21,5 @@ test.each([
   expect(genDiff(path1, path2)).toEqual(expectedStylish);
   expect(genDiff(path1, path2, 'stylish')).toEqual(expectedStylish);
   expect(genDiff(path1, path2, 'plain')).toEqual(expectedPlain);
+  expect(genDiff(path1, path2, 'json')).toEqual(expectedJson);
 });
