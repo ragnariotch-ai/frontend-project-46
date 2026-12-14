@@ -7,15 +7,17 @@ const getFixturePath = (filename) => path.join(import.meta.dirname, '..', '__fix
 const readFile = (filename) => fs.readFileSync(getFixturePath(filename), 'utf-8').trim();
 
 const expectedStylish = readFile('result_stylish.txt');
+const expectedPlain = readFile('result_plain.txt');
 
 test.each([
   ['file1.json', 'file2.json'],
   ['file1.yml', 'file2.yml'],
   ['file1.json', 'file2.yml'],
-])('gendiff stylish %s and %s', (file1, file2) => {
+])('gendiff %s and %s', (file1, file2) => {
   const path1 = getFixturePath(file1);
   const path2 = getFixturePath(file2);
 
   expect(genDiff(path1, path2)).toEqual(expectedStylish);
   expect(genDiff(path1, path2, 'stylish')).toEqual(expectedStylish);
+  expect(genDiff(path1, path2, 'plain')).toEqual(expectedPlain);
 });
