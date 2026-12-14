@@ -9,22 +9,13 @@ Compares two configuration files and shows a difference.
 
 Options:
   -V, --version        output the version number
-  -f, --format <type>  output format
+  -f, --format <type>  output format (default: "stylish")
   -h, --help           display help for command`;
 
 const options = {
-  help: {
-    type: 'boolean',
-    short: 'h',
-  },
-  version: {
-    type: 'boolean',
-    short: 'V',
-  },
-  format: {
-    type: 'string',
-    short: 'f',
-  },
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'V' },
+  format: { type: 'string', short: 'f', default: 'stylish' },
 };
 
 const { values, positionals } = parseArgs({ options, allowPositionals: true });
@@ -40,4 +31,4 @@ if (values.version) {
 }
 
 const [filepath1, filepath2] = positionals;
-console.log(genDiff(filepath1, filepath2));
+console.log(genDiff(filepath1, filepath2, values.format));
